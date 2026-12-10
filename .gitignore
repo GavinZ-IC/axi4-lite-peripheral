@@ -1,0 +1,29 @@
+# Simulation executables
+simv
+a.out
+*.vvp
+
+# Waveforms
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Build outputs
+obj_dir/
+build/
+work/
+
+# Editor
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
