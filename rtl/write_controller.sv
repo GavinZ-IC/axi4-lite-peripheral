@@ -58,14 +58,14 @@ module write_controller(
     //Write Commit Signal
     logic       write_commit;
     assign write_commit =
-        !bvalid _reg  &&
+        !bvalid_reg  &&
         (aw_pending || aw_hs) &&
         (w_pending  || w_hs);
 
     assign wr_addr = aw_pending ? aw_addr_reg : AWADDR;
     assign wr_data = w_pending  ? w_data_reg  : WDATA;
-    assign wr_strb = w_pending  ？w_strb_reg  : WSTRB;
-    assign wr_en   = wr_commit;
+    assign wr_strb = w_pending  ? w_strb_reg  : WSTRB;
+    assign wr_en   = write_commit;
 
     //Sequential logic
     always_ff @(posedge ACLK or negedge ARESETn) begin
@@ -107,14 +107,14 @@ module write_controller(
                 //-Capture write data
                 if (w_hs) begin
                     w_data_reg <= WDATA;
-                    w_trb_reg  <= WSTRB;
+                    w_strb_reg  <= WSTRB;
                     w_pending  <= 1'b1;
                 end
         
             end
         end
     end
-    
+
     assign BVALID = bvalid_reg;
     assign BRESP  = bresp_reg;
 
