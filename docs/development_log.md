@@ -31,3 +31,51 @@
 - Create GitHub repository.
 - Define AXI4-Lite specification.
 - Design peripheral architecture.
+
+## 2026-12-20: AXI4-Lite Write Controller Development
+
+### RTL Implementation
+
+- Defined AXI4-Lite write channel interfaces.
+- Implemented independent AW and W address/data buffers.
+- Implemented independent AWREADY and WREADY logic.
+- Implemented write transaction commit logic.
+- Implemented B channel response handling.
+- Supported one outstanding write transaction.
+
+### Verification Environment
+
+- Created a SystemVerilog Testbench.
+- Implemented AXI Master BFM using SystemVerilog tasks.
+- Implemented write transaction monitoring.
+- Added self-checking address, data and strobe comparisons.
+
+### Verification Results
+
+| Test ID | Test Scenario | Result |
+|---|---|---|
+| TC01 | AW before W | PASS |
+| TC02 | W before AW | PASS |
+| TC03 | AW/W simultaneous | PASS |
+| TC04 | BREADY backpressure | PASS |
+| TC05 | Consecutive write transactions | PASS |
+
+Total observed write commits: 6.
+
+### Static Analysis
+
+- Icarus Verilog compilation: PASS
+- Verilator lint: PASS
+
+### Known Limitations
+
+- Protocol assertions have not yet been implemented.
+- Additional boundary-condition testing is required.
+- Register Bank integration is pending.
+
+### Next Steps
+
+- RTL code review.
+- SystemVerilog Assertions.
+- Additional protocol-level verification.
+- Read Controller implementation.

@@ -18,16 +18,30 @@ AXI4-Lite Slave Peripheral using SystemVerilog.
 ## Current Progress
 
 ### Completed
-- Set up the RTL development environment.
-- Implemented an 8-bit synchronous counter.
-- Created a self-checking SystemVerilog testbench.
-- Passed basic simulation using Icarus Verilog.
-- Inspected simulation waveforms using GTKWave.
+- Development environment setup.
+- Basic SystemVerilog counter design and simulation.
+- AXI4-Lite specification.
+- Initial architecture design.
+- AXI4-Lite Write Controller RTL.
+- Basic Write Controller verification.
+
+### Write Controller Verification
+
+| Test | Description | Result |
+|---|---|---|
+| TC01 | AW before W | PASS |
+| TC02 | W before AW | PASS |
+| TC03 | Simultaneous AW/W | PASS |
+| TC04 | B channel backpressure | PASS |
+| TC05 | Consecutive writes | PASS |
 
 ### In Progress
-- AXI4-Lite specification.
-- Peripheral architecture.
-- RTL implementation and verification.
+- SystemVerilog Assertions.
+- Additional protocol verification.
+- Read Controller.
+- Register Bank.
+- Full peripheral integration.
+- Functional coverage.
 
 ## Development Environment
 

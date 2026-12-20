@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module write_controller(
     //Global
     input  logic        ACLK,
