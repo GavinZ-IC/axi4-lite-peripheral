@@ -79,3 +79,41 @@ Total observed write commits: 6.
 - SystemVerilog Assertions.
 - Additional protocol-level verification.
 - Read Controller implementation.
+
+## 2026-12-21: Write Controller Verification
+
+### Completed
+
+- Completed initial Write Controller RTL.
+- Implemented independent AW/W buffering.
+- Implemented write commit logic.
+- Implemented B-channel response handling.
+- Created SystemVerilog Master BFM.
+- Implemented self-checking transaction monitor.
+
+### Functional Verification
+
+- TC01: AW before W - PASS
+- TC02: W before AW - PASS
+- TC03: Simultaneous AW/W - PASS
+- TC04: BREADY backpressure - PASS
+- TC05: Consecutive writes - PASS
+
+### Assertion-Based Verification
+
+- AW address stability assertion.
+- W data/strobe stability assertion.
+- BVALID stability assertion.
+- BRESP stability assertion.
+
+### Negative Testing
+
+- AWADDR protocol violation detected.
+- WDATA/WSTRB protocol violation detected.
+- BRESP protocol violation detected.
+
+### Next Steps
+
+- Complete remaining protocol assertions.
+- Add reset and boundary-condition verification.
+- Implement AXI4-Lite Read Controller.

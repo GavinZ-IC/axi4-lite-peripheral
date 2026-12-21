@@ -55,7 +55,7 @@ module tb_write_controller;
 
     // Clock: 10ns period
     initial ACLK = 0;
-    always #5 ACLK = ~ACLK;
+    always #5 ACLK <= ~ACLK;
 
     // Monitor
     integer write_count = 0;
@@ -65,7 +65,7 @@ module tb_write_controller;
 
     always @(posedge ACLK) begin
         if (ARESETn && wr_en) begin
-            write_count = write_count + 1;
+            write_count <= write_count + 1;
 
             $display(
                 "[Write] Time=%0t ADDR=%h DATA=%h STRB=%b",
@@ -165,6 +165,29 @@ module tb_write_controller;
             BREADY = 1'b0;
         end
         endtask
+
+    // SVA Checker
+    `ifdef ENABLE_SVA //Only when ENABLE_SVA is defined will this part of the code be compiled
+
+    write_controller_sva sva_checker (
+        .ACLK(ACLK),
+        .ARESETn(ARESETn),
+
+        .AWADDR(AWADDR),
+        .AWVALID(AWVALID),
+        .AWREADY(AWREADY),
+
+        .WDATA(WDATA),
+        .WSTRB(WSTRB),
+        .WVALID(WVALID),
+        .WREADY(WREADY),
+
+        .BRESP(BRESP),
+        .BVALID(BVALID),
+        .BREADY(BREADY)
+    );
+
+    `endif
 
     // Test sequence
     initial begin

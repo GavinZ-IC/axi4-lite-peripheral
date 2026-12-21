@@ -35,6 +35,35 @@ AXI4-Lite Slave Peripheral using SystemVerilog.
 | TC04 | B channel backpressure | PASS |
 | TC05 | Consecutive writes | PASS |
 
+### Completed Modules
+
+- [x] AXI4-Lite Write Controller
+- [ ] AXI4-Lite Read Controller
+- [ ] Register Bank
+- [ ] Peripheral Top-Level Integration
+
+### Write Controller Verification
+
+- [x] Independent AW/W handshake
+- [x] AW-before-W test
+- [x] W-before-AW test
+- [x] Simultaneous AW/W test
+- [x] B-channel backpressure test
+- [x] Consecutive write transactions
+- [x] SystemVerilog Assertions
+- [x] Assertion negative testing
+
+### Verification Results
+
+- Functional tests: 5/5 PASS
+- Observed write commits: 6
+- Assertion properties: 4
+- Negative tests: 3/3 PASS
+- Verilator Lint: PASS
+
+See [Verification Report](docs/verification_report.md)
+for detailed results.
+
 ### In Progress
 - SystemVerilog Assertions.
 - Additional protocol verification.
