@@ -117,3 +117,84 @@ Total observed write commits: 6.
 - Complete remaining protocol assertions.
 - Add reset and boundary-condition verification.
 - Implement AXI4-Lite Read Controller.
+
+## 2026-12-26: AXI4-Lite Read Controller Development
+
+### 1. RTL Implementation
+
+- Implemented AXI4-Lite AR channel handshake.
+- Implemented read response buffering.
+- Implemented R channel response generation.
+- Implemented RDATA and RRESP buffering.
+- Implemented R channel backpressure handling.
+- Implemented asynchronous active-low reset.
+- Supported one outstanding read transaction.
+
+### 2. Functional Verification
+
+Implemented a self-checking SystemVerilog Testbench using AXI Master BFM tasks.
+
+| Test ID | Test Scenario | Result |
+|---|---|---|
+| RTC01 | Normal Read | PASS |
+| RTC02 | R Channel Backpressure | PASS |
+| RTC03 | Consecutive Read Transactions | PASS |
+| RTC04 | AR Channel Backpressure | PASS |
+| RTC05 | Read Data Stability | PASS |
+| RTC06 | Invalid Address | PASS |
+| RTC07 | Reset During Pending Response | PASS |
+
+Functional verification result: 7/7 PASS.
+
+### 3. Assertion-Based Verification
+
+Implemented four concurrent SystemVerilog Assertions:
+
+- A_AR_STABLE: AR address stability.
+- A_RVALID_STABLE: RVALID stability.
+- A_RDATA_STABLE: RDATA stability.
+- A_RRESP_STABLE: RRESP stability.
+
+Assertions were simulated using Verilator.
+
+### 4. Negative Testing
+
+Four independent negative tests were implemented.
+
+| Test ID | Injected Violation | Detection |
+|---|---|---|
+| NRTC01 | ARADDR instability | A_AR_STABLE |
+| NRTC02 | RDATA instability | A_RDATA_STABLE |
+| NRTC03 | RRESP instability | A_RRESP_STABLE |
+| NRTC04 | RVALID withdrawn before handshake | A_RVALID_STABLE |
+
+All four intentional protocol violations were detected successfully.
+
+### 5. Tools and Automation
+
+- Icarus Verilog for functional simulation.
+- Verilator for lint and assertion-based simulation.
+- GTKWave for waveform analysis.
+- Created automated Read Controller verification script.
+
+### 6. Verification Summary
+
+- Functional tests: 7/7 PASS.
+- SVA properties: 4 implemented.
+- Negative tests: 4/4 detected.
+- Verilator lint: PASS.
+- Verilator assertion simulation: PASS.
+
+### 7. Known Limitations
+
+- Supports only one outstanding read transaction.
+- Uses a combinational Register Bank read interface.
+- Synchronous memory read latency is not supported.
+- Full peripheral integration has not yet been completed.
+
+### 8. Next Steps
+
+- Complete Register Bank implementation.
+- Integrate Read and Write Controllers.
+- Perform system-level read/write concurrency verification.
+- Implement functional coverage.
